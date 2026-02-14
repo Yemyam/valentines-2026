@@ -93,7 +93,7 @@ export default function Scrapbook() {
 
             {/* Tap hint */}
             <p className="mt-6 animate-pulse font-body text-xs text-ink-light/50">
-              tap to open &rarr;
+              click & drag to flip &rarr;
             </p>
           </PageContent>
 
@@ -167,7 +167,7 @@ export default function Scrapbook() {
               </div>
 
               <p className="max-w-[260px] text-center font-display text-xl leading-relaxed text-ink">
-                Super fun time at Surrey (weird smell...) fun park!!!
+                Super fun time at Surrey fun park!!!
               </p>
 
               <span className="sticker text-2xl" style={{ ["--rotate" as string]: "4deg" }}>
@@ -217,7 +217,7 @@ export default function Scrapbook() {
               </div>
 
               <p className="max-w-[260px] text-center font-display text-xl leading-relaxed text-ink">
-                Your caption here
+                I love spending time with you!
               </p>
 
               <span className="sticker text-2xl" style={{ ["--rotate" as string]: "-4deg" }}>
@@ -242,7 +242,7 @@ export default function Scrapbook() {
               </div>
 
               <p className="max-w-[260px] text-center font-display text-xl leading-relaxed text-ink">
-                Your caption here
+                Matching sweaters!!!
               </p>
 
               <span className="sticker text-2xl" style={{ ["--rotate" as string]: "7deg" }}>
@@ -267,7 +267,7 @@ export default function Scrapbook() {
               </div>
 
               <p className="max-w-[260px] text-center font-display text-xl leading-relaxed text-ink">
-                Your caption here
+                SOOOOOOO CUTE!!!
               </p>
 
               <span className="sticker text-2xl" style={{ ["--rotate" as string]: "-5deg" }}>
@@ -292,7 +292,7 @@ export default function Scrapbook() {
               </div>
 
               <p className="max-w-[260px] text-center font-display text-xl leading-relaxed text-ink">
-                Your caption here
+                My sunflower
               </p>
 
               <span className="sticker text-2xl" style={{ ["--rotate" as string]: "3deg" }}>
@@ -317,7 +317,7 @@ export default function Scrapbook() {
               </div>
 
               <p className="max-w-[260px] text-center font-display text-xl leading-relaxed text-ink">
-                Your caption here
+                My precious princess
               </p>
 
               <span className="sticker text-2xl" style={{ ["--rotate" as string]: "-6deg" }}>
@@ -338,8 +338,6 @@ export default function Scrapbook() {
                 kind! I wish my arms were long enough to express how much I feel for you everyday.
                 You brighten every single day I am with you, and I will always be here to support
                 you through thick and thin. You complete me, and I hope I complete you too.
-                <br />
-                Love your number 1 fan and supporter, Ethan
               </p>
 
               <div className="flex items-center gap-2">
@@ -360,8 +358,8 @@ export default function Scrapbook() {
             <div className="dotted-border flex flex-col items-center gap-4 px-6 py-8 text-center">
               <div className="animate-gentle-pulse text-5xl text-rose-soft">&#x2764;</div>
 
-              <h2 className="font-display text-3xl font-bold text-ink">I love you,</h2>
-              <h2 className="font-display text-3xl font-bold text-ink">Stephanie</h2>
+              <h2 className="font-display text-3xl font-bold text-ink">Love,</h2>
+              <h2 className="font-display text-3xl font-bold text-ink">Ethan</h2>
 
               <div className="flex items-center gap-2">
                 <div className="h-px w-10 bg-kraft/40" />
