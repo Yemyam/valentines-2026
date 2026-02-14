@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Caveat", cursive;
+  --font-body: "Quicksand", sans-serif;
+  --color-cream: #fdf6ec;
+  --color-kraft: #d4a96a;
+  --color-kraft-dark: #b8884a;
+  --color-blush: #f4c2c2;
+  --color-blush-deep: #e8a0a0;
+  --color-rose-soft: #e88b9c;
+  --color-lavender: #d4b8e0;
+  --color-sage: #b8d4b8;
+  --color-sky: #b8d0e8;
+  --color-peach: #f8d0b0;
+  --color-warm-white: #fefaf4;
+  --color-ink: #5c4033;
+  --color-ink-light: #8b7355;
+}
+
+/* Paper texture as overlay so it doesn't conflict with gradient background-image */
+.paper-texture {
+  position: relative;
+}
+
+.paper-texture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.kraft-texture {
+  background:
+    linear-gradient(135deg, rgba(212, 169, 106, 0.08) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(212, 169, 106, 0.06) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(212, 169, 106, 0.04) 25%, transparent 25%);
+  background-size: 20px 20px, 15px 15px, 25px 25px;
+}
+
+/* Washi tape effect */
+.washi-tape {
+  position: relative;
+}
+
+.washi-tape::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 80px;
+  height: 24px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-blush) 3%, var(--color-blush) 97%, transparent 100%);
+  opacity: 0.7;
+  border-radius: 1px;
+  z-index: 10;
+}
+
+/* Doodle heart drawn with box-shadows */
+.doodle-heart {
+  position: relative;
+  width: 20px;
+  height: 18px;
+}
+
+.doodle-heart::before,
+.doodle-heart::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 18px;
+  border-radius: 10px 10px 0 0;
+  background: var(--color-rose-soft);
+}
+
+.doodle-heart::before {
+  left: 10px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.doodle-heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+/* Page edge shadow for depth — inset only to prevent bleed during flip */
+.page-edge {
+  box-shadow:
+    inset -3px 0 10px rgba(92, 64, 51, 0.07),
+    inset 3px 0 6px rgba(92, 64, 51, 0.04),
+    inset 0 2px 8px rgba(92, 64, 51, 0.04);
+}
+
+/* Sticker effect — avoid filter to prevent stacking-context bleed during flip */
+.sticker {
+  transform: rotate(var(--rotate, 0deg));
+  text-shadow: 1px 2px 2px rgba(92, 64, 51, 0.15);
+}
+
+/* Polaroid-style photo frame */
+.polaroid {
+  background: white;
+  padding: 8px 8px 28px;
+  box-shadow:
+    0 2px 8px rgba(92, 64, 51, 0.12),
+    0 1px 3px rgba(92, 64, 51, 0.08);
+  transform: rotate(var(--rotate, -2deg));
+}
+
+/* Floating animation for decorative elements */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--base-rotate, 0deg)); }
+  50% { transform: translateY(-6px) rotate(calc(var(--base-rotate, 0deg) + 2deg)); }
+}
+
+@keyframes gentle-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 3s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out both;
+}
+
+/* Scrapbook spine shadow */
+.spine-shadow {
+  box-shadow:
+    -4px 0 16px rgba(92, 64, 51, 0.15),
+    4px 0 16px rgba(92, 64, 51, 0.15),
+    0 4px 24px rgba(92, 64, 51, 0.12);
+}
+
+/* Cute dotted border */
+.dotted-border {
+  border: 2px dashed var(--color-blush-deep);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* Tape strips at various angles */
+.tape-strip {
+  position: absolute;
+  width: 60px;
+  height: 18px;
+  opacity: 0.55;
+  border-radius: 1px;
+  z-index: 5;
+}
+
+/* Navigation buttons */
+.nav-btn {
+  background: var(--color-cream);
+  border: 2px solid var(--color-kraft);
+  color: var(--color-ink);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(92, 64, 51, 0.1);
+  font-family: var(--font-body);
+  font-size: 18px;
+}
+
+.nav-btn:hover {
+  background: var(--color-blush);
+  border-color: var(--color-rose-soft);
+  transform: scale(1.1);
+}
+
+.nav-btn:active {
+  transform: scale(0.95);
+}
+
+/* Page flip overrides — clip shadows/filters that bleed during flip */
+.stf__wrapper {
+  margin: 0 auto;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.15)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.08));
+}
+
+.stf__item {
+  overflow: hidden;
+}
+
+/* Scattered confetti dots */
+@keyframes drift {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Smooth background */
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
